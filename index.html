@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sure ezberi</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sure ezberi">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0f3a40">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e7,#0b2226);--ink:light-dark(#14262a,#f1ece2);--soft:light-dark(#55676a,#a9bbb9);--card:light-dark(#fffaf0,#123238);--line:light-dark(#dcd3c2,#24474d);--deep:#0f3a40;--acc:light-dark(#c4582f,#f0956c);--ivory:#f4eee2;--ok:light-dark(#2f7d55,#7fd3a5);--blank:light-dark(#e6dcc8,#24474d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+button[aria-pressed=true]{background:var(--deep);color:var(--ivory);border-color:var(--deep)}
+select{font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px}
+.hide{display:none!important}
+header.top{background:var(--deep);color:var(--ivory);padding:calc(18px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 22px max(16px,env(safe-area-inset-left))}
+header.top .in{max-width:900px;margin:auto}
+h1{font:800 clamp(30px,7vw,46px)/1.05 Figtree,sans-serif;margin:0}
+header.top p{margin:6px 0 0;color:#cfe0dc;max-width:46ch}
+main{max-width:900px;margin:auto;padding:16px max(16px,env(safe-area-inset-left)) 48px max(16px,env(safe-area-inset-right))}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.sc{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;padding:12px 14px;min-height:76px;border-radius:14px}
+.sc .ar{font:28px/1.2 "Amiri Quran",serif;color:var(--acc)}
+.sc b{display:block;font-size:18px}
+.sc span{font-size:13px;color:var(--soft)}
+.sc .st{font-size:13px;font-weight:600;color:var(--soft);text-align:right}
+.sc .st.ok{color:var(--ok)}
+.note{font-size:13px;color:var(--soft);margin-top:22px}
+.note a{color:inherit}
+/* sure ekranı */
+#bar{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--ivory);padding:calc(6px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left))}
+#bar .r1{display:flex;gap:8px;align-items:center;max-width:900px;margin:auto}
+#bar .r1 .t{flex:1;font:700 20px/1.2 Figtree}
+#bar .r1 .t small{display:block;font:400 13px Figtree;color:#bcd3cf}
+#bar button{background:#174a51;border-color:#2c636a;color:var(--ivory)}
+#bar button[aria-pressed=true]{background:var(--ivory);color:var(--deep);border-color:var(--ivory)}
+.seg{display:flex;gap:6px;max-width:900px;margin:8px auto 0}
+.seg button{flex:1;font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 12px}
+.tools .lbl{font-size:13px;color:var(--soft);margin-right:2px}
+.chip{min-height:40px;border-radius:20px;padding:0 14px;font-size:15px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.panel h3{margin:0 0 6px;font:600 16px Figtree}
+.panel p{margin:4px 0;font-size:14px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ay{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px;margin:0 0 10px;position:relative}
+.ay.cur{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.ay .no{position:absolute;top:10px;left:12px;font:600 13px Figtree;color:var(--soft)}
+.ay .a{font:clamp(26px,7.5vw,38px)/2 "Amiri Quran",serif;direction:rtl;text-align:right;padding-left:28px}
+.ay .o{font:600 clamp(18px,4.8vw,21px)/1.45 "Source Serif 4",Georgia,serif;margin-top:4px}
+.ay .m{font-size:15px;color:var(--soft);margin-top:6px}
+.ay .m i{font-style:normal;font-size:12px;display:block}
+.ay .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ay .acts button{min-height:38px;font-size:14px;padding:0 10px;border-radius:10px}
+.w{display:inline}
+.ay.playing{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc) inset}
+#player{position:sticky;bottom:0;z-index:4;background:var(--deep);color:var(--ivory);border-radius:14px 14px 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));margin:12px -4px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#player button{background:#174a51;border-color:#2c636a;color:var(--ivory)}
+#player button.go{background:var(--ivory);color:var(--deep);border-color:var(--ivory);font-weight:700}
+#player .now{flex:1 1 100%;font-size:14px;color:#cfe0dc;min-height:1.4em}
+.set{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
+.set label{font-size:13px;color:var(--soft);display:block}
+.set select{width:100%}
+.inst{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0 0;font-size:14px}
+a.kb{display:inline-flex;align-items:center;min-height:38px;font-size:14px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none}
+a.kb.prim{background:var(--deep);color:var(--ivory);border-color:var(--deep);min-height:44px;font-size:16px;padding:0 14px}
+#bulk{margin:14px 0 0}
+.bl{display:inline-block;min-width:2.2em;height:.9em;border-radius:5px;background:var(--blank);vertical-align:-.05em}
+.ay .a .bl{height:.7em;vertical-align:.1em}
+.hint{color:var(--soft)}
+.rec{color:#fff;background:#b3261e!important;border-color:#b3261e!important}
+.big{font-size:18px;font-weight:600;min-height:52px;padding:0 20px}
+.prim{background:var(--deep);color:var(--ivory);border-color:var(--deep)}
+.good{background:var(--ok);color:#fff;border-color:var(--ok)}
+#quiz .q{font-size:15px;color:var(--soft);margin-bottom:6px}
+.prog{height:8px;border-radius:4px;background:var(--blank);overflow:hidden;margin:8px 0 12px}
+.prog div{height:100%;background:var(--acc)}
+.res{font:800 34px/1.1 Figtree;margin:6px 0}
+#toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--deep);color:var(--ivory);padding:10px 16px;border-radius:12px;font-size:15px;z-index:9;max-width:90vw;text-align:center}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div id="home">
+  <header class="top"><div class="in">
+    <h1>Sure ezberi</h1>
+    <p>Namazda okunan sureleri ayet ayet ezberle: oku, gizle, kendini dene.</p>
+  </div></header>
+  <main>
+    <div class="list" id="list"></div>
+    <div class="inst" id="inst"><b>Ana ekrana eklemek için:</b> Safari'de paylaş düğmesine dokun, "Ana Ekrana Ekle"yi seç. Uygulama simgesiyle açılır; ilerlemen bu telefonda saklanır.</div>
+    <p class="note" id="srcNote">Arapça metin: Kral Fehd Kur'an Basım Kompleksi (Medine Mushafı) metni. Meal: Diyanet İşleri Başkanlığı meali; meal birkaç ayeti tek cümlede verdiğinde o ayetlerin altında birlikte gösterilir. Türkçe okunuş, Millî Eğitim Bakanlığı'nın 2024 Din Kültürü yazım kılavuzundaki okunuşlarla karşılaştırılıp düzeltilmiştir. Kıraat: Mişari Raşid el-Afâsî, Islamic Network (alquran.cloud) ses sunucusundan çalınır; kayıtların hakkı okuyucuya aittir, Islamic Network kişisel ve eğitim amaçlı dinlemeye izin verir. Türkçe harflerle okunuş Arapçadaki bütün sesleri tam veremez; doğru okuyuşu bir hocadan ya da hafızdan dinleyerek öğrenmek esastır.</p>
+  </main>
+</div>
+
+<div id="sure" class="hide">
+  <div id="bar">
+    <div class="r1">
+      <button type="button" id="back" aria-label="Sure listesine dön">◀</button>
+      <div class="t" id="stitle"></div>
+    </div>
+    <div class="seg" role="group" aria-label="Çalışma türü">
+      <button type="button" data-m="oku" aria-pressed="true">Oku</button>
+      <button type="button" data-m="ezber" aria-pressed="false">Ezberle</button>
+      <button type="button" data-m="dene" aria-pressed="false">Kendini dene</button>
+    </div>
+  </div>
+  <main>
+    <div id="vOku">
+      <div class="tools" id="showTools">
+        <span class="lbl">Göster:</span>
+        <button type="button" class="chip" data-s="a">Arapça</button>
+        <button type="button" class="chip" data-s="o">Okunuş</button>
+        <button type="button" class="chip" data-s="m">Meal</button>
+      </div>
+      <div class="tools hide" id="lvlTools">
+        <span class="lbl">Gizleme:</span>
+        <button type="button" class="chip" data-l="1">Yarısı</button>
+        <button type="button" class="chip" data-l="2">İlk harfler</button>
+        <button type="button" class="chip" data-l="3">Tamamı</button>
+      </div>
+      <div class="panel hide" id="ezHelp"><p>Gizli bir ayete dokununca o ayet açılır, tekrar dokununca kapanır. Önce "Yarısı" ile başla, rahat okuyunca bir sonraki düzeye geç.</p></div>
+      <div class="panel" id="audio">
+        <h3>Kıraat: Mişari Raşid el-Afâsî</h3>
+        <p>Ayetler sırayla okunur; okunan ayet işaretlenir. Bir ayeti tek başına dinlemek için altındaki ▶ düğmesine bas. İnternet bağlantısı gerekir.</p>
+        <div class="set">
+          <label>Her ayeti<select id="pRep"></select></label>
+          <label>Ayetten sonra bekle<select id="pGap"></select></label>
+          <label>Hız<select id="pRate"></select></label>
+          <label>Başlangıç ayeti<select id="pFrom"></select></label>
+          <label>Bitiş ayeti<select id="pTo"></select></label>
+          <label>Bütün aralığı<select id="pLoop"></select></label>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button type="button" id="mealAll">Meali sesli dinle</button>
+          <button type="button" id="recAll">Sureyi kendi sesimle kaydet</button>
+          <button type="button" id="playAll" class="hide">Kaydımı dinle</button>
+        </div>
+        <p id="micNote" class="hide"></p>
+      </div>
+      <div id="ayets"></div>
+      <div id="player"><div class="now" id="pNow">Kıraati başlatmak için Oynat'a bas.</div>
+        <button type="button" id="pPrev" aria-label="Önceki ayet">◀◀</button>
+        <button type="button" id="pPlay" class="go">▶ Oynat</button>
+        <button type="button" id="pNext" aria-label="Sonraki ayet">▶▶</button>
+      </div>
+    </div>
+    <div id="quiz" class="hide"></div>
+  </main>
+</div>
+
+<div id="toast" class="hide" role="status"></div>
+
+<script>
+{
+const DATA=[{"no": 1, "g": 0, "ad": "Fâtiha", "ar": "الفاتحة", "ok": ["Bismillâhirrahmânirrahîm.", "Elhamdü lillâhi rabbil'âlemîn.", "Errahmânirrahîm.", "Mâliki yevmiddîn.", "İyyâke na'büdü ve iyyâke neste'în.", "İhdinas-sırâtal-müstakîm.", "Sırâtallezîne en'amte aleyhim ğayril-mağdûbi aleyhim veleddâllîn."], "v": [["بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ", "Rahman ve Rahim olan Allah'ın adıyla."], ["ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ", "Hamd, Alemlerin Rabbi Allah'a mahsustur."], ["ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ", "O Rahman ve Rahim'dir."], ["مَٰلِكِ يَوۡمِ ٱلدِّينِ", "Din Gününün sahibidir."], ["إِيَّاكَ نَعۡبُدُ وَإِيَّاكَ نَسۡتَعِينُ", "Ancak Sana kulluk eder ve yalnız Senden yardım dileriz."], ["ٱهۡدِنَا ٱلصِّرَٰطَ ٱلۡمُسۡتَقِيمَ", "Bizi doğru yola eriştir."], ["صِرَٰطَ ٱلَّذِينَ أَنۡعَمۡتَ عَلَيۡهِمۡ غَيۡرِ ٱلۡمَغۡضُوبِ عَلَيۡهِمۡ وَلَا ٱلضَّآلِّينَ", "Nimete erdirdiğin kimselerin yoluna; gazaba uğrayanların, ya da sapıtanların yoluna değil."]]}, {"no": 103, "g": 6176, "ad": "Asr", "ar": "العصر", "ok": ["Vel'asr.", "İnnel-insâne lefî husr.", "İllellezîne âmenû ve amilus-sâlihâti ve tevâsav bil-hakkı ve tevâsav bis-sabr."], "v": [["وَٱلۡعَصۡرِ", "İkindi vaktine (Asra; çağa) and olsun ki."], ["إِنَّ ٱلۡإِنسَٰنَ لَفِي خُسۡرٍ", "İnsan hiç şüphesiz hüsran içindedir."], ["إِلَّا ٱلَّذِينَ ءَامَنُواْ وَعَمِلُواْ ٱلصَّـٰلِحَٰتِ وَتَوَاصَوۡاْ بِٱلۡحَقِّ وَتَوَاصَوۡاْ بِٱلصَّبۡرِ", "Ancak inanıp yararlı iş işleyenler, birbirlerine gerçeği tavsiye edenler ve sabırlı olmayı tavsiye edenler bunun dışındadır."]]}, {"no": 105, "g": 6188, "ad": "Fil", "ar": "الفيل", "ok": ["Elem tera keyfe fe'ale rabbüke bi ashâbil-fîl.", "Elem yec'al keydehüm fî tadlîl.", "Ve ersele aleyhim tayran ebâbîl.", "Termîhim bi hicâratim min siccîl.", "Fece'alehüm ke'asfim me'kûl."], "v": [["أَلَمۡ تَرَ كَيۡفَ فَعَلَ رَبُّكَ بِأَصۡحَٰبِ ٱلۡفِيلِ", "Fil sahiplerine Rabbinin ne ettiğini görmedin mi."], ["أَلَمۡ يَجۡعَلۡ كَيۡدَهُمۡ فِي تَضۡلِيلٖ", "Onların düzenlerini boşa çıkarmadı mı."], ["وَأَرۡسَلَ عَلَيۡهِمۡ طَيۡرًا أَبَابِيلَ", "Onların üzerine, sert taşlar atan sürülerle kuşlar gönderdi."], ["تَرۡمِيهِم بِحِجَارَةٖ مِّن سِجِّيلٖ", "Onların üzerine, sert taşlar atan sürülerle kuşlar gönderdi."], ["فَجَعَلَهُمۡ كَعَصۡفٖ مَّأۡكُولِۭ", "Sonunda onları, yenilmiş ekin gibi yaptı."]]}, {"no": 106, "g": 6193, "ad": "Kureyş", "ar": "قريش", "ok": ["Li îlâfi kureyş.", "Îlâfihim rihleteş-şitâi ves-sayf.", "Felya'büdû rabbe hâzel-beyt.", "Ellezî et'amehüm min cû'iv ve âmenehüm min havf."], "v": [["لِإِيلَٰفِ قُرَيۡشٍ", "Kureyş kabilesinin yaz ve kış yolculuklarında uzlaşması ve anlaşması sağlanmıştır."], ["إِۦلَٰفِهِمۡ رِحۡلَةَ ٱلشِّتَآءِ وَٱلصَّيۡفِ", "Kureyş kabilesinin yaz ve kış yolculuklarında uzlaşması ve anlaşması sağlanmıştır."], ["فَلۡيَعۡبُدُواْ رَبَّ هَٰذَا ٱلۡبَيۡتِ", "Öyleyse kendilerini açken doyuran ve korku içindeyken güven veren bu Ev'in (Kabe'nin) Rabbine kulluk etsinler."], ["ٱلَّذِيٓ أَطۡعَمَهُم مِّن جُوعٖ وَءَامَنَهُم مِّنۡ خَوۡفِۭ", "Öyleyse kendilerini açken doyuran ve korku içindeyken güven veren bu Ev'in (Kabe'nin) Rabbine kulluk etsinler."]]}, {"no": 107, "g": 6197, "ad": "Mâûn", "ar": "الماعون", "ok": ["Era'eytellezî yükezzibü bid-dîn.", "Fezâlikellezî yedu'ul-yetîm.", "Ve lâ yehuddu alâ ta'âmil-miskîn.", "Feveylül lil-musallîn.", "Ellezîne hüm an salâtihim sâhûn.", "Ellezîne hüm yürâûn.", "Ve yemne'ûnel-mâ'ûn."], "v": [["أَرَءَيۡتَ ٱلَّذِي يُكَذِّبُ بِٱلدِّينِ", "Dini yalan sayanı gördün mü."], ["فَذَٰلِكَ ٱلَّذِي يَدُعُّ ٱلۡيَتِيمَ", "Öksüzü kakıştıran, yoksulu doyurmaya yanaşmayan kimse işte odur."], ["وَلَا يَحُضُّ عَلَىٰ طَعَامِ ٱلۡمِسۡكِينِ", "Öksüzü kakıştıran, yoksulu doyurmaya yanaşmayan kimse işte odur."], ["فَوَيۡلٞ لِّلۡمُصَلِّينَ", "Vay o namaz kılanların haline ki."], ["ٱلَّذِينَ هُمۡ عَن صَلَاتِهِمۡ سَاهُونَ", "Onlar kıldıkları namazdan gafildirler."], ["ٱلَّذِينَ هُمۡ يُرَآءُونَ", "Onlar gösteriş yaparlar."], ["وَيَمۡنَعُونَ ٱلۡمَاعُونَ", "Onlar basit şeyleri dahi vermezler."]]}, {"no": 108, "g": 6204, "ad": "Kevser", "ar": "الكوثر", "ok": ["İnnâ a'taynâkel-kevser.", "Fesalli li rabbike venhar.", "İnne şânieke hüvel-ebter."], "v": [["إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ", "Doğrusu sana pek çok nimet vermişizdir."], ["فَصَلِّ لِرَبِّكَ وَٱنۡحَرۡ", "Öyleyse Rabbin için namaz kıl, kurban kes."], ["إِنَّ شَانِئَكَ هُوَ ٱلۡأَبۡتَرُ", "Doğrusu adı sanı ortadan kalkacak olan, sana kin tutan kimsedir."]]}, {"no": 109, "g": 6207, "ad": "Kâfirûn", "ar": "الكافرون", "ok": ["Kul yâ eyyühel-kâfirûn.", "Lâ a'büdü mâ ta'büdûn.", "Ve lâ entüm âbidûne mâ a'büd.", "Ve lâ ene âbidüm mâ abettüm.", "Ve lâ entüm âbidûne mâ a'büd.", "Leküm dînüküm veliye dîn."], "v": [["قُلۡ يَـٰٓأَيُّهَا ٱلۡكَٰفِرُونَ", "De ki: \"Ey inkarcılar!"], ["لَآ أَعۡبُدُ مَا تَعۡبُدُونَ", "Ben sizin taptıklarınıza tapmam."], ["وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ", "Benim taptığıma da sizler tapmazsınız."], ["وَلَآ أَنَا۠ عَابِدٞ مَّا عَبَدتُّمۡ", "Ben de sizin taptığınıza tapacak değilim."], ["وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ", "Benim taptığıma da sizler tapmıyorsunuz."], ["لَكُمۡ دِينُكُمۡ وَلِيَ دِينِ", "Sizin dininiz size, benim dinim banadır.\""]]}, {"no": 110, "g": 6213, "ad": "Nasr", "ar": "النصر", "ok": ["İzâ câe nasrullâhi vel-feth.", "Ve raeyten-nâse yedhulûne fî dînillâhi efvâcâ.", "Fesebbih bi hamdi rabbike vestağfirh, innehû kâne tevvâbâ."], "v": [["إِذَا جَآءَ نَصۡرُ ٱللَّهِ وَٱلۡفَتۡحُ", "Allah'ın yardımı ve zafer günü gelip, insanların Allah'ın dinine akın akın girdiklerini görünce, Rabbini överek tesbih et; O'ndan bağışlama dile, çünkü O, tevbeleri daima kabul edendir."], ["وَرَأَيۡتَ ٱلنَّاسَ يَدۡخُلُونَ فِي دِينِ ٱللَّهِ أَفۡوَاجٗا", "Allah'ın yardımı ve zafer günü gelip, insanların Allah'ın dinine akın akın girdiklerini görünce, Rabbini överek tesbih et; O'ndan bağışlama dile, çünkü O, tevbeleri daima kabul edendir."], ["فَسَبِّحۡ بِحَمۡدِ رَبِّكَ وَٱسۡتَغۡفِرۡهُۚ إِنَّهُۥ كَانَ تَوَّابَۢا", "Allah'ın yardımı ve zafer günü gelip, insanların Allah'ın dinine akın akın girdiklerini görünce, Rabbini överek tesbih et; O'ndan bağışlama dile, çünkü O, tevbeleri daima kabul edendir."]]}, {"no": 111, "g": 6216, "ad": "Tebbet", "ar": "المسد", "ok": ["Tebbet yedâ ebî lehebiv ve tebb.", "Mâ ağnâ anhü mâlühû ve mâ keseb.", "Seyaslâ nâran zâte leheb.", "Vemraetühû hammâletel-hatab.", "Fî cîdihâ hablüm mim mesed."], "v": [["تَبَّتۡ يَدَآ أَبِي لَهَبٖ وَتَبَّ", "Ebu Leheb'in elleri kurusun; kurudu da."], ["مَآ أَغۡنَىٰ عَنۡهُ مَالُهُۥ وَمَا كَسَبَ", "Malı ve kazandığı kendisine fayda vermedi."], ["سَيَصۡلَىٰ نَارٗا ذَاتَ لَهَبٖ", "Alevli ateşe yaslanacaktır."], ["وَٱمۡرَأَتُهُۥ حَمَّالَةَ ٱلۡحَطَبِ", "Karısı da, boynunda bir ip olduğu halde ona odun taşıyacaktır."], ["فِي جِيدِهَا حَبۡلٞ مِّن مَّسَدِۭ", "Karısı da, boynunda bir ip olduğu halde ona odun taşıyacaktır."]]}, {"no": 112, "g": 6221, "ad": "İhlâs", "ar": "الإخلاص", "ok": ["Kul hüvallâhü ehad.", "Allâhüs-samed.", "Lem yelid ve lem yûled.", "Ve lem yekül lehû küfüven ehad."], "v": [["قُلۡ هُوَ ٱللَّهُ أَحَدٌ", "De ki: O Allah bir tektir."], ["ٱللَّهُ ٱلصَّمَدُ", "Allah her şeyden müstağni ve her şey O'na muhtaçtır."], ["لَمۡ يَلِدۡ وَلَمۡ يُولَدۡ", "O doğurmamış ve doğmamıştır."], ["وَلَمۡ يَكُن لَّهُۥ كُفُوًا أَحَدُۢ", "Hiçbir şey O'na denk değildir."]]}, {"no": 113, "g": 6225, "ad": "Felak", "ar": "الفلق", "ok": ["Kul e'ûzü bi rabbil-felak.", "Min şerri mâ halak.", "Ve min şerri ğâsikın izâ vekab.", "Ve min şerrin-neffâsâti fil-ukad.", "Ve min şerri hâsidin izâ hased."], "v": [["قُلۡ أَعُوذُ بِرَبِّ ٱلۡفَلَقِ", "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\""], ["مِن شَرِّ مَا خَلَقَ", "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\""], ["وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ", "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\""], ["وَمِن شَرِّ ٱلنَّفَّـٰثَٰتِ فِي ٱلۡعُقَدِ", "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\""], ["وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ", "De ki: \"Yaratıkların şerrinden, bastırdığı zaman karanlığın şerrinden, düğümlere nefes eden büyücülerin şerrinden, hased ettiği zaman hasedcilerin şerrinden, tan yerini ağartan Rabbe sığınırım.\""]]}, {"no": 114, "g": 6230, "ad": "Nâs", "ar": "الناس", "ok": ["Kul e'ûzü bi rabbin-nâs.", "Melikin-nâs.", "İlâhin-nâs.", "Min şerril-vesvâsil-hannâs.", "Ellezî yüvesvisü fî sudûrin-nâs.", "Minel-cinneti ven-nâs."], "v": [["قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ", "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\""], ["مَلِكِ ٱلنَّاسِ", "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\""], ["إِلَٰهِ ٱلنَّاسِ", "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\""], ["مِن شَرِّ ٱلۡوَسۡوَاسِ ٱلۡخَنَّاسِ", "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\""], ["ٱلَّذِي يُوَسۡوِسُ فِي صُدُورِ ٱلنَّاسِ", "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\""], ["مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ", "De ki: \"İnsanlardan ve cinlerden ve insanların gönüllerine vesvese veren o sinsi vesvesecinin şerrinden, insanların Tanrısı, insanların Hükümranı ve insanların Rabbi olan Allah'a sığınırım.\""]]}];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const AU="https://cdn.islamic.network/quran/";
+const BES="بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ";
+
+/* ---------- Kayıt (bu cihazda) ---------- */
+const KEY="sure-ezberi.v1";
+let P={show:{a:true,o:true,m:true},lvl:1,prog:{},rate:1,rep:1,gap:0,loop:1,bes:true,updatedAt:0};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)P={...P,...s,show:{...P.show,...(s.show||{})}}}catch(e){}
+function save(){P.updatedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+/* ses dosyaları cihazdaki IndexedDB'de */
+let idb=null;
+const idbOpen=()=>idb||(idb=new Promise((res,rej)=>{try{const r=indexedDB.open("sure-ezberi-ses",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+async function aPut(k,v){const d=await idbOpen();return new Promise((res,rej)=>{const t=d.transaction("s","readwrite");t.objectStore("s").put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function aGet(k){try{const d=await idbOpen();return await new Promise(res=>{const r=d.transaction("s").objectStore("s").get(k);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}catch(e){return null}}
+async function aDel(k){try{const d=await idbOpen();await new Promise(res=>{const t=d.transaction("s","readwrite");t.objectStore("s").delete(k);t.oncomplete=res;t.onerror=res})}catch(e){}}
+
+function toast(t,ms){const e=$("toast");e.textContent=t;e.classList.remove("hide");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add("hide"),ms||1800)}
+
+/* ---------- Liste ---------- */
+const pr=no=>P.prog[no]||{};
+function stLabel(no){const p=pr(no),n=DATA.find(s=>s.no==no).v.length;if(p.done)return["Ezberlendi","ok"];if(p.best!=null)return["En iyi: "+p.best+"/"+n,""];if(p.seen)return["Çalışıldı",""];return["",""]}
+function renderList(){
+  $("list").innerHTML=DATA.map(s=>{const[l,c]=stLabel(s.no);return `<button type="button" class="sc" data-no="${s.no}"><span class="ar" lang="ar">${esc(s.ar)}</span><span><b>${esc(s.ad)}</b><span>${s.v.length} ayet · ${s.no}. sure</span></span><span class="st ${c}">${esc(l)}</span></button>`}).join("");
+}
+$("list").addEventListener("click",e=>{const b=e.target.closest(".sc");if(b)openSure(+b.dataset.no)});
+
+/* ---------- Sure ekranı ---------- */
+let cur=null,mode="oku",open=new Set();
+function show(v){$("home").classList.toggle("hide",v!=="home");$("sure").classList.toggle("hide",v!=="sure");window.scrollTo(0,0)}
+function openSure(no){
+  stopAll();cur=DATA.find(s=>s.no===no);mode="oku";open.clear();
+  P.prog[no]={...pr(no),seen:true};save();
+  $("stitle").innerHTML=`${esc(cur.ad)} Sûresi<small>${cur.v.length} ayet · ${cur.no}. sure</small>`;
+  show("sure");renderSure();fillPlayer();loadRec(String(no),"playAll");
+}
+$("back").onclick=()=>{stopAll();cur=null;renderList();show("home")};
+document.querySelector(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;stopAll();mode=b.dataset.m;open.clear();renderSure();window.scrollTo(0,0)});
+
+/* meal gruplama: Diyanet meali birkaç ayeti tek cümlede verdiyse */
+function mealGroups(s){const g=[];s.v.forEach((v,i)=>{const last=g[g.length-1];if(last&&last.m===v[1])last.to=i;else g.push({from:i,to:i,m:v[1]})});return g}
+function mealFor(s,i){const g=mealGroups(s).find(x=>i>=x.from&&i<=x.to);if(!g)return"";if(g.from===g.to)return esc(g.m);if(i!==g.to)return `<i>Bu ayetin meali ${g.to+1}. ayetle birlikte aşağıda.</i>`;return `<i>${g.from+1}–${g.to+1}. ayetlerin meali birlikte:</i>${esc(g.m)}`}
+
+function words(t){return t.split(/\s+/).filter(Boolean)}
+function hideText(t,lvl,ar){
+  const w=words(t);
+  if(lvl<=0)return esc(t);
+  if(lvl>=3)return w.map(()=>`<span class="bl"></span>`).join(" ");
+  if(lvl===1)return w.map((x,i)=>i%2?`<span class="bl"></span>`:esc(x)).join(" ");
+  if(ar)return w.map(()=>`<span class="bl"></span>`).join(" ");
+  return w.map(x=>{const m=x.match(/^[^A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû]*(.)/);return `<span class="hint">${esc(m?m[0]:x[0])}…</span>`}).join(" ");
+}
+function renderSure(){
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.m===mode)));
+  const dene=mode==="dene";
+  $("vOku").classList.toggle("hide",dene);$("quiz").classList.toggle("hide",!dene);
+  if(dene){startQuiz();return}
+  const ez=mode==="ezber";
+  $("lvlTools").classList.toggle("hide",!ez);$("ezHelp").classList.toggle("hide",!ez);
+  document.querySelectorAll("#showTools [data-s]").forEach(b=>b.setAttribute("aria-pressed",String(!!P.show[b.dataset.s])));
+  document.querySelectorAll("#lvlTools [data-l]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.l===P.lvl)));
+  const besTop=cur.no!==1?`<div class="ay"><div class="a" lang="ar" style="text-align:center;padding-left:0">${BES}</div>${P.show.o?`<div class="o" style="text-align:center">Bismillâhirrahmânirrahîm.</div>`:""}</div>`:"";
+  $("ayets").innerHTML=besTop+cur.v.map((v,i)=>{
+    const lv=ez&&!open.has(i)?P.lvl:0;
+    return `<div class="ay" data-i="${i}" ${ez?'role="button" tabindex="0" aria-label="'+(i+1)+'. ayeti aç veya kapat"':""}>
+      <div class="no">${i+1}</div>
+      ${P.show.a?`<div class="a" lang="ar">${hideText(v[0],lv,true)}</div>`:""}
+      ${P.show.o?`<div class="o">${hideText(cur.ok[i],lv,false)}</div>`:""}
+      ${P.show.m?`<div class="m">${mealFor(cur,i)}</div>`:""}
+      <div class="acts">
+        <button type="button" data-act="kir" data-i="${i}">▶ Kıraat</button>
+        <button type="button" data-act="tts" data-i="${i}">Mealini dinle</button>
+        <button type="button" data-act="rec" data-i="${i}">Kaydet</button>
+        <button type="button" data-act="play" data-i="${i}" class="hide">Kaydımı dinle</button>
+      </div></div>`}).join("");
+  if(!ttsOK)document.querySelectorAll('[data-act="tts"]').forEach(b=>b.classList.add("hide"));
+  if(micState==="no")document.querySelectorAll('[data-act="rec"]').forEach(b=>b.classList.add("hide"));
+  cur.v.forEach((_,i)=>loadRec(cur.no+":"+i,null,i));
+  $("mealAll").classList.toggle("hide",!ttsOK);$("recAll").classList.toggle("hide",micState==="no");
+}
+$("showTools").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;const k=b.dataset.s;P.show[k]=!P.show[k];if(!P.show.a&&!P.show.o)P.show[k==="a"?"o":"a"]=true;save();renderSure()});
+$("lvlTools").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(!b)return;P.lvl=+b.dataset.l;open.clear();save();renderSure()});
+$("ayets").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-act]");
+  if(b){const i=+b.dataset.i;if(b.dataset.act==="kir"){kPlay(i,i,true);return}if(b.dataset.act==="tts")speak(cur.v[i][1]);else if(b.dataset.act==="rec")toggleRec(cur.no+":"+i,b,i);else playRec(cur.no+":"+i);return}
+  if(mode!=="ezber")return;const a=e.target.closest(".ay[data-i]");if(!a)return;const i=+a.dataset.i;open.has(i)?open.delete(i):open.add(i);renderSure();
+});
+$("ayets").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".ay[data-i]")){e.preventDefault();e.target.click()}});
+
+/* ---------- Mealin sesli okunması (cihazın Türkçe sesi) ---------- */
+const ttsOK="speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
+function trVoice(){try{return speechSynthesis.getVoices().find(v=>/^tr/i.test(v.lang))||null}catch(e){return null}}
+function speak(t){if(!ttsOK)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="tr-TR";const v=trVoice();if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){toast("Bu cihaz sesli okumayı desteklemiyor.")}}
+$("mealAll").onclick=()=>{const t=mealGroups(cur).map(g=>g.m).join(". ");speak(t)};
+
+/* ---------- Kendi sesini kaydetme ---------- */
+let micState="?",recr=null,recKey=null,recBtn=null,chunks=[],stream=null,playing=null;
+async function toggleRec(key,btn,i){
+  if(recr){recr.stop();return}
+  stopAudio();
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  catch(e){micState="no";$("micNote").textContent="Bu ekranda mikrofon kullanılamıyor. Uygulamayı Safari'de açarsan kendi okuyuşunu kaydedebilirsin.";$("micNote").classList.remove("hide");renderSure();return}
+  micState="yes";chunks=[];
+  const mt=["audio/mp4","audio/webm;codecs=opus","audio/webm"].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported?.(t))||"";
+  try{recr=new MediaRecorder(stream,mt?{mimeType:mt}:undefined)}catch(e){stream.getTracks().forEach(t=>t.stop());toast("Bu cihaz kayıt yapamıyor.");return}
+  recKey=key;recBtn=btn;btn.classList.add("rec");btn.textContent="Kaydı bitir";
+  recr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(chunks,{type:recr.mimeType||mt||"audio/mp4"});recr=null;
+    btn.classList.remove("rec");btn.textContent=key.includes(":")?"Yeniden kaydet":"Sureyi yeniden kaydet";
+    try{await aPut("rec:"+key,blob);toast("Kaydın bu cihaza saklandı.")}catch(e){toast("Kayıt saklanamadı, ama şimdi dinleyebilirsin.");recMem[key]=blob}
+    showPlay(key,i)};
+  recr.start();toast("Kayıt başladı. Bitince düğmeye tekrar bas.",2500);
+}
+const recMem={};
+function showPlay(key,i){const b=key.includes(":")?document.querySelector(`[data-act="play"][data-i="${i}"]`):$("playAll");if(b)b.classList.remove("hide")}
+async function loadRec(key,id,i){const no=cur?.no;const has=recMem[key]||await aGet("rec:"+key);if(!cur||cur.no!==no)return;if(has){if(id)$(id).classList.remove("hide");else showPlay(key,i);const rb=key.includes(":")?document.querySelector(`[data-act="rec"][data-i="${i}"]`):$("recAll");if(rb&&!recr)rb.textContent=key.includes(":")?"Yeniden kaydet":"Sureyi yeniden kaydet"}else if(id)$(id).classList.add("hide")}
+async function playRec(key){const b=recMem[key]||await aGet("rec:"+key);if(!b)return;stopAudio();const u=URL.createObjectURL(b);playing=new Audio(u);playing.onended=()=>URL.revokeObjectURL(u);playing.play().catch(()=>toast("Ses çalınamadı."))}
+$("recAll").onclick=e=>toggleRec(String(cur.no),e.currentTarget);
+$("playAll").onclick=()=>playRec(String(cur.no));
+
+function stopAudio(){kStop();if(playing){playing.pause();playing=null}try{ttsOK&&speechSynthesis.cancel()}catch(e){}}
+function stopAll(){stopAudio();if(recr)try{recr.stop()}catch(e){}}
+
+/* ---------- Kıraat çalar ---------- */
+const K=new Audio();K.preload="auto";
+let ks=null; /* {from,to,i,rep,loop,single,bes,timer} */
+const kURL=g=>AU+"audio/128/ar.alafasy/"+g+".mp3";
+const opt=(arr,sel,lab)=>arr.map(v=>`<option value="${v}"${v===sel?" selected":""}>${lab(v)}</option>`).join("");
+function fillPlayer(){
+  const n=cur.v.length,ays=[...Array(n)].map((_,i)=>i+1);
+  $("pRep").innerHTML=opt([1,2,3,5,7,10],P.rep,v=>v+" kez");
+  $("pGap").innerHTML=opt([0,2,4,6,10],P.gap,v=>v?v+" saniye":"bekleme");
+  $("pRate").innerHTML=opt([.6,.75,.9,1],P.rate,v=>v===1?"normal":"%"+Math.round(v*100));
+  $("pLoop").innerHTML=opt([1,2,3,5,0],P.loop,v=>v?v+" kez":"sürekli");
+  $("pFrom").innerHTML=opt(ays,1,v=>v+". ayet");$("pTo").innerHTML=opt(ays,n,v=>v+". ayet");
+  $("pNow").textContent="Kıraati başlatmak için Oynat'a bas.";$("pPlay").textContent="▶ Oynat";
+}
+for(const [id,k] of [["pRep","rep"],["pGap","gap"],["pRate","rate"],["pLoop","loop"]])$(id).addEventListener("change",e=>{P[k]=+e.target.value;save();if(k==="rate")K.playbackRate=P.rate});
+$("pFrom").addEventListener("change",()=>{if(+$("pTo").value<+$("pFrom").value)$("pTo").value=$("pFrom").value});
+$("pTo").addEventListener("change",()=>{if(+$("pTo").value<+$("pFrom").value)$("pFrom").value=$("pTo").value});
+function mark(i){document.querySelectorAll(".ay.playing").forEach(e=>e.classList.remove("playing"));if(i==null)return;const el=document.querySelector(`.ay[data-i="${i}"]`);if(el){el.classList.add("playing");el.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}}
+function kSay(){if(!ks)return;const n=ks.to-ks.from+1;$("pNow").textContent=ks.bes?"Besmele okunuyor":`${ks.i+1}. ayet · ${ks.rep}. tekrar / ${P.rep}`+(ks.single?"":` · aralık ${ks.from+1}–${ks.to+1}`)+(P.loop!==1&&!ks.single?` · tur ${ks.round}`:"")}
+function kLoad(){K.src=ks.bes?kURL(1):kURL(cur.g+ks.i+1);K.playbackRate=P.rate;K.defaultPlaybackRate=P.rate;try{K.preservesPitch=true}catch(e){}
+  K.play().then(()=>{K.playbackRate=P.rate;$("pPlay").textContent="❚❚ Durdur";kSay();mark(ks.bes?null:ks.i)}).catch(er=>{$("pNow").textContent="Ses açılamadı. İnternet bağlantını kontrol et.";$("pPlay").textContent="▶ Oynat";ks=null;mark(null)})}
+function kPlay(from,to,single){
+  if(typeof speechSynthesis!=="undefined")try{speechSynthesis.cancel()}catch(e){}
+  if(playing){playing.pause();playing=null}
+  clearTimeout(ks?.timer);
+  const bes=!single&&cur.no!==1&&from===0&&P.show.besmeleSes!==false;
+  ks={from,to,i:from,rep:1,round:1,single,bes};kLoad();
+}
+function kNext(){
+  if(!ks)return;
+  if(ks.bes){ks.bes=false;return kLoad()}
+  if(ks.rep<P.rep){ks.rep++;return kLoad()}
+  ks.rep=1;
+  if(ks.i<ks.to){ks.i++;return kLoad()}
+  if(!ks.single&&(P.loop===0||ks.round<P.loop)){ks.round++;ks.i=ks.from;return kLoad()}
+  kStop("Kıraat bitti.");
+}
+K.addEventListener("ended",()=>{if(!ks)return;const g=P.gap*1000;if(g){$("pNow").textContent="Şimdi sen tekrar et…";ks.timer=setTimeout(kNext,g)}else kNext()});
+function kStop(msg){clearTimeout(ks?.timer);ks=null;K.pause();mark(null);$("pPlay").textContent="▶ Oynat";if(msg!==undefined&&$("pNow"))$("pNow").textContent=msg||"Durdu."}
+$("pPlay").onclick=()=>{if(ks&&!K.paused){K.pause();clearTimeout(ks.timer);$("pPlay").textContent="▶ Devam";$("pNow").textContent="Duraklatıldı.";return}
+  if(ks&&K.paused&&K.src){K.play().then(()=>{$("pPlay").textContent="❚❚ Durdur";kSay()}).catch(()=>{});return}
+  kPlay(+$("pFrom").value-1,+$("pTo").value-1,false)};
+$("pPrev").onclick=()=>{const c=ks&&!ks.bes?ks.i:+$("pFrom").value-1;kPlay(Math.max(0,c-1),+$("pTo").value-1<Math.max(0,c-1)?Math.max(0,c-1):+$("pTo").value-1,false)};
+$("pNext").onclick=()=>{const c=ks&&!ks.bes?ks.i:+$("pFrom").value-2;const n=Math.min(cur.v.length-1,c+1);kPlay(n,Math.max(n,+$("pTo").value-1),false)};
+
+/* ---------- Kendini dene ---------- */
+let Q=null;
+function startQuiz(){Q={i:0,ok:0,wrong:[],shown:false};drawQuiz()}
+function drawQuiz(){
+  const n=cur.v.length,box=$("quiz");
+  if(Q.i>=n){
+    const p=pr(cur.no);
+    box.innerHTML=`<div class="panel"><h3>Sonuç</h3><div class="res">${Q.ok} / ${n}</div>
+      <p>${Q.ok===n?"Bütün ayetleri doğru okudun. Bu sure ezberlendi olarak işaretlendi.":"Tekrar etmen gereken ayetler: "+Q.wrong.map(x=>x+1).join(", ")+"."}</p>
+      <div class="row" style="margin-top:10px"><button type="button" class="prim big" id="qAgain">Yeniden dene</button>
+      ${Q.wrong.length?`<button type="button" class="big" id="qStudy">Bu ayetleri çalış</button>`:""}
+      ${p.done?`<button type="button" class="big" id="qUndo">Ezberlendi işaretini kaldır</button>`:""}</div></div>`;
+    return;
+  }
+  const i=Q.i,prev=i>0?cur.ok[i-1]:"";
+  box.innerHTML=`<div class="prog"><div style="width:${i/n*100}%"></div></div>
+   <div class="panel"><div class="q">${i+1}. ayet / ${n}. Ayeti ezberden oku, sonra "Göster"e bas ve kendini kontrol et.</div>
+   ${prev?`<p>Önceki ayet: <b>${esc(prev)}</b></p>`:`<p>Sûrenin ilk ayeti.</p>`}
+   <p>İpucu (meal): ${mealFor(cur,i)}</p></div>
+   <div class="ay">${Q.shown?`<div class="a" lang="ar" style="padding-left:0">${esc(cur.v[i][0])}</div><div class="o">${esc(cur.ok[i])}</div>`:`<div class="o">${hideText(cur.ok[i],3)}</div>`}</div>
+   <div class="row">${Q.shown?`<button type="button" class="big" id="qListen">▶ Doğrusunu dinle</button><button type="button" class="good big" id="qOk">Doğru okudum</button><button type="button" class="big" id="qNo">Hata yaptım</button>`:`<button type="button" class="prim big" id="qShow">Göster</button>`}</div>`;
+}
+$("quiz").addEventListener("click",e=>{const id=e.target.id;
+  if(id==="qShow"){Q.shown=true;drawQuiz()}
+  else if(id==="qListen"){K.src=kURL(cur.g+Q.i+1);K.playbackRate=P.rate;ks=null;K.play().catch(()=>toast("Ses açılamadı. İnternet bağlantını kontrol et."))}
+  else if(id==="qOk"||id==="qNo"){if(id==="qOk")Q.ok++;else Q.wrong.push(Q.i);Q.i++;Q.shown=false;if(Q.i>=cur.v.length){const p=pr(cur.no);P.prog[cur.no]={...p,best:Math.max(p.best||0,Q.ok),done:Q.ok===cur.v.length||!!p.done,last:Q.ok};save()}drawQuiz();window.scrollTo(0,0)}
+  else if(id==="qAgain")startQuiz();
+  else if(id==="qStudy"){const w=Q.wrong.slice();mode="ezber";P.lvl=Math.max(1,P.lvl);renderSure();open.clear();setTimeout(()=>{const el=document.querySelector(`.ay[data-i="${w[0]}"]`);el?.scrollIntoView({block:"center"});w.forEach(x=>document.querySelector(`.ay[data-i="${x}"]`)?.classList.add("cur"))},50)}
+  else if(id==="qUndo"){P.prog[cur.no]={...pr(cur.no),done:false};save();toast("İşaret kaldırıldı.");drawQuiz()}
+});
+
+renderList();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
